@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inteligência Emocional — Autoavaliação</title>
+<meta name="theme-color" content="#0E1F1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#0E1F1C;
+  --papel:#F1F4F1;
+  --papel-2:#E4E9E5;
+  --verde:#00A19A;
+  --amarelo:#F5A800;
+  --cereja:#C8003B;
+  --grafite:#5C6B67;
+  --linha:#C9D2CD;
+  --raio:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.wrap{max-width:640px;margin:0 auto;padding:24px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+.eyebrow{
+  font-family:"IBM Plex Sans Condensed",sans-serif;
+  font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+  font-size:12px;color:var(--grafite);
+}
+h1{
+  font-family:"IBM Plex Sans Condensed",sans-serif;
+  font-weight:700;font-size:clamp(34px,9vw,48px);line-height:1.02;
+  letter-spacing:-.01em;margin:10px 0 18px;
+}
+h2{
+  font-family:"IBM Plex Sans Condensed",sans-serif;
+  font-weight:700;font-size:22px;letter-spacing:.01em;margin:0 0 4px;
+}
+p{margin:0 0 14px;max-width:52ch}
+.sutil{color:var(--grafite);font-size:15px}
+.regua-topo{height:3px;background:var(--verde);width:64px;margin-bottom:22px}
+
+/* ---------- botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.09em;font-size:15px;
+  padding:16px 26px;border:0;border-radius:var(--raio);cursor:pointer;
+  background:var(--tinta);color:var(--papel);
+  transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{background:#16302B}
+.btn:active{transform:translateY(1px)}
+.btn-vazado{background:transparent;color:var(--tinta);border:1.5px solid var(--linha)}
+.btn-vazado:hover{background:var(--papel-2)}
+.btn-linha{
+  background:none;border:0;color:var(--grafite);cursor:pointer;
+  font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;font-size:13px;padding:10px 2px;
+}
+.btn-linha:hover{color:var(--tinta)}
+:focus-visible{outline:2.5px solid var(--verde);outline-offset:3px}
+
+/* ---------- progresso: 25 traços ---------- */
+.progresso{display:flex;gap:3px;margin-bottom:18px}
+.progresso i{flex:1;height:6px;background:var(--papel-2);border-radius:1px;transition:background .18s ease}
+.progresso i.feita{background:var(--verde)}
+.progresso i.atual{background:var(--tinta)}
+.contador{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  color:var(--grafite);letter-spacing:.04em;margin-bottom:26px;
+}
+.contador b{color:var(--tinta)}
+
+/* ---------- questão ---------- */
+#tela-questao .afirmacao{
+  font-size:clamp(24px,6.2vw,32px);line-height:1.22;font-weight:500;
+  letter-spacing:-.015em;margin:0 0 34px;min-height:3.6em;display:flex;align-items:center;
+}
+.escala-rotulos{display:flex;justify-content:space-between;margin-bottom:10px}
+.escala-rotulos span{
+  font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--grafite);
+}
+.notas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.notas button{
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:21px;
+  aspect-ratio:1/1;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);
+  border-radius:var(--raio);cursor:pointer;transition:all .12s ease;
+}
+.notas button:hover{border-color:var(--tinta)}
+.notas button.marcada{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+@media(min-width:560px){.notas{grid-template-columns:repeat(10,1fr);gap:6px}.notas button{font-size:17px}}
+.rodape-questao{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+
+/* ---------- resultado ---------- */
+.bloco{margin-bottom:34px}
+.bloco-titulo{
+  font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--grafite);
+  padding-bottom:8px;border-bottom:1.5px solid var(--tinta);margin-bottom:20px;
+}
+.dim{margin-bottom:26px}
+.dim-topo{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:9px}
+.dim-nome{font-weight:600;font-size:17px;line-height:1.25}
+.dim-nota{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:22px;white-space:nowrap}
+.trilho{
+  position:relative;height:16px;background:var(--papel-2);border-radius:2px;overflow:hidden;
+}
+.trilho::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),rgba(14,31,28,.22) calc(10% - 1px),rgba(14,31,28,.22) 10%);
+}
+.barra{height:100%;background:var(--verde);width:0;transition:width .7s cubic-bezier(.2,.7,.3,1)}
+.barra.media{background:var(--amarelo)}
+.barra.baixa{background:var(--cereja)}
+.trilho-legenda{
+  display:flex;justify-content:space-between;margin-top:6px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--grafite);
+}
+.faixa{
+  font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--grafite);
+}
+ul.lista{list-style:none;margin:0 0 4px}
+ul.lista li{
+  padding:11px 0 11px 18px;border-bottom:1px solid var(--linha);
+  position:relative;font-size:16px;line-height:1.35;
+}
+ul.lista li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:2px;background:var(--tinta)}
+ul.lista li b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--grafite)}
+.vazio{color:var(--grafite);font-size:15px;font-style:italic}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.aviso{
+  border-left:3px solid var(--verde);padding:2px 0 2px 14px;margin:26px 0 0;
+  font-size:14px;color:var(--grafite);max-width:52ch;
+}
+[hidden]{display:none !important}
+
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+@media print{
+  body{background:#fff;font-size:12pt}
+  .wrap{max-width:none;padding:0}
+  .acoes,.btn,.btn-linha{display:none !important}
+  .dim{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ INÍCIO ============ -->
+<section id="tela-inicio">
+  <div class="regua-topo"></div>
+  <div class="eyebrow">Autoavaliação</div>
+  <h1>Inteligência<br>Emocional</h1>
+  <p>São 25 afirmações. Para cada uma, dê uma nota de 1 a 10, sendo <b>1 preciso melhorar</b> e <b>10 tenho facilidade</b>.</p>
+  <p>Responda pensando em como você age hoje, não em como gostaria de agir. Leva cerca de 5 minutos.</p>
+  <p class="sutil">O resultado aparece só na sua tela. Nada é enviado ou armazenado.</p>
+  <div class="acoes" style="margin-top:18px">
+    <button class="btn" id="btn-comecar">Começar</button>
+  </div>
+</section>
+
+<!-- ============ QUESTÃO ============ -->
+<section id="tela-questao" hidden>
+  <div class="progresso" id="progresso"></div>
+  <div class="contador"><b id="n-atual">01</b> / 25</div>
+  <div class="afirmacao" id="afirmacao"></div>
+  <div class="escala-rotulos">
+    <span>1 · Preciso melhorar</span>
+    <span>Tenho facilidade · 10</span>
+  </div>
+  <div class="notas" id="notas"></div>
+  <div class="rodape-questao">
+    <button class="btn-linha" id="btn-voltar">← Anterior</button>
+    <button class="btn-linha" id="btn-avancar" hidden>Próxima →</button>
+  </div>
+</section>
+
+<!-- ============ RESULTADO ============ -->
+<section id="tela-resultado" hidden>
+  <div class="regua-topo"></div>
+  <div class="eyebrow">Seu resultado</div>
+  <h1>Leitura por<br>dimensão</h1>
+
+  <div class="bloco">
+    <div class="bloco-titulo">Eu comigo · Inteligência intrapessoal</div>
+    <div id="grupo-intra"></div>
+  </div>
+
+  <div class="bloco">
+    <div class="bloco-titulo">Eu com o outro · Inteligência interpessoal</div>
+    <div id="grupo-inter"></div>
+  </div>
+
+  <div class="bloco">
+    <div class="bloco-titulo">Pontos fortes</div>
+    <p class="sutil">Habilidades que você construiu com o tempo e pode utilizar para melhorar o ambiente ao seu redor.</p>
+    <ul class="lista" id="lista-fortes"></ul>
+  </div>
+
+  <div class="bloco">
+    <div class="bloco-titulo">Pontos fracos</div>
+    <p class="sutil">Observe com atenção cada um destes pontos e avalie qual repercussão eles têm na sua vida. Tente entender o porquê desses pontos estarem assim e trace estratégias para melhorá-los.</p>
+    <ul class="lista" id="lista-fracos"></ul>
+  </div>
+
+  <div class="acoes">
+    <button class="btn" id="btn-imprimir">Salvar em PDF</button>
+    <button class="btn btn-vazado" id="btn-refazer">Refazer</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // dimensões: 0-2 intrapessoal, 3-4 interpessoal
+  var DIMENSOES = [
+    "Conhecer as próprias emoções",
+    "Administrar as emoções",
+    "Capacidade de automotivação",
+    "Reconhecer a emoção do outro",
+    "Saber lidar com relacionamentos"
+  ];
+
+  var PERGUNTAS = [
+    {t:"Utilizo meu diálogo interior para controlar meus estados emocionais.", d:1},
+    {t:"Utilizo técnicas de comunicação eficazes.", d:4},
+    {t:"Sou capaz de recuperar-me rapidamente depois de um fracasso.", d:2},
+    {t:"Tenho facilidade para construir redes de relacionamento.", d:4},
+    {t:"Tenho ideia do impacto do meu comportamento sobre outras pessoas.", d:3},
+    {t:"Renovo diariamente meu ânimo em circunstâncias difíceis.", d:2},
+    {t:"Restabeleço rápido meu equilíbrio emocional frente a situações adversas.", d:1},
+    {t:"Sei quando estou pensando de forma negativa.", d:0},
+    {t:"Sei quando uma pessoa se comporta em desacordo com sua emoção.", d:3},
+    {t:"Sou capaz de identificar mudanças em meu estado emocional.", d:0},
+    {t:"Distingo meus diferentes sentimentos à medida que eles acontecem.", d:0},
+    {t:"Percebo minha mudança de humor assim que ocorre.", d:0},
+    {t:"Percebo quando minha comunicação não foi suficientemente clara.", d:3},
+    {t:"Permaneço calmo quando alguém se irrita ou é agressivo comigo.", d:1},
+    {t:"Reconheço quando uma pessoa se sente angustiada.", d:3},
+    {t:"Consigo manter a calma em situações sob pressão.", d:1},
+    {t:"Consigo verbalizar os pensamentos de um grupo que conheço bem.", d:4},
+    {t:"Converso sobre meu relacionamento com a pessoa quando necessário.", d:4},
+    {t:"Demonstro compreensão ao ouvir o outro.", d:3},
+    {t:"Desenvolvo novos comportamentos na busca de melhores resultados.", d:2},
+    {t:"Associo diferentes sinais físicos do meu corpo com a emoção que sinto.", d:0},
+    {t:"Atuo produtivamente mesmo em situações que geram ansiedade.", d:1},
+    {t:"Coloco energia em um trabalho mesmo quando a tarefa é desagradável.", d:2},
+    {t:"Comunico com clareza o que estou sentindo.", d:4},
+    {t:"Posso aumentar o ritmo de execução das tarefas quando necessário.", d:2}
+  ];
+
+  var FAIXAS = [
+    {min:8, nome:"Ponto forte consolidado", classe:""},
+    {min:6, nome:"Bem desenvolvido",        classe:""},
+    {min:4, nome:"Em desenvolvimento",      classe:"media"},
+    {min:2, nome:"Requer atenção",          classe:"baixa"},
+    {min:0, nome:"Prioridade de melhoria",  classe:"baixa"}
+  ];
+
+  var respostas = new Array(PERGUNTAS.length).fill(null);
+  var indice = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var telaInicio = $("tela-inicio"), telaQuestao = $("tela-questao"), telaResultado = $("tela-resultado");
+  var elAfirmacao = $("afirmacao"), elNotas = $("notas"), elProgresso = $("progresso"), elNAtual = $("n-atual");
+  var btnVoltar = $("btn-voltar"), btnAvancar = $("btn-avancar");
+
+  // monta traços de progresso e botões de nota uma única vez
+  PERGUNTAS.forEach(function(){ elProgresso.appendChild(document.createElement("i")); });
+  for (var n = 1; n <= 10; n++){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = n;
+    b.setAttribute("aria-label", "Nota " + n);
+    b.dataset.nota = n;
+    elNotas.appendChild(b);
+  }
+
+  function faixaDe(nota){
+    for (var i = 0; i < FAIXAS.length; i++){ if (nota >= FAIXAS[i].min) return FAIXAS[i]; }
+    return FAIXAS[FAIXAS.length - 1];
+  }
+
+  function renderQuestao(){
+    var p = PERGUNTAS[indice];
+    elAfirmacao.textContent = p.t;
+    elNAtual.textContent = String(indice + 1).padStart(2, "0");
+
+    Array.prototype.forEach.call(elProgresso.children, function(traco, i){
+      traco.className = respostas[i] !== null ? "feita" : "";
+      if (i === indice) traco.className = "atual";
+    });
+
+    Array.prototype.forEach.call(elNotas.children, function(botao){
+      botao.classList.toggle("marcada", Number(botao.dataset.nota) === respostas[indice]);
+    });
+
+    btnVoltar.hidden = indice === 0;
+    btnAvancar.hidden = respostas[indice] === null;
+    window.scrollTo(0, 0);
+  }
+
+  function responder(nota){
+    respostas[indice] = nota;
+    renderQuestao();
+    var atraso = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
+    setTimeout(function(){
+      if (indice < PERGUNTAS.length - 1){ indice++; renderQuestao(); }
+      else if (respostas.every(function(r){ return r !== null; })){ mostrarResultado(); }
+      else { indice = respostas.indexOf(null); renderQuestao(); }
+    }, atraso);
+  }
+
+  elNotas.addEventListener("click", function(e){
+    var botao = e.target.closest("button");
+    if (botao) responder(Number(botao.dataset.nota));
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (telaQuestao.hidden) return;
+    if (e.key >= "1" && e.key <= "9") responder(Number(e.key));
+    if (e.key === "0") responder(10);
+    if (e.key === "ArrowLeft" && indice > 0){ indice--; renderQuestao(); }
+    if (e.key === "ArrowRight" && respostas[indice] !== null && indice < PERGUNTAS.length - 1){ indice++; renderQuestao(); }
+  });
+
+  btnVoltar.addEventListener("click", function(){ if (indice > 0){ indice--; renderQuestao(); } });
+  btnAvancar.addEventListener("click", function(){
+    if (indice < PERGUNTAS.length - 1){ indice++; renderQuestao(); }
+    else if (respostas.every(function(r){ return r !== null; })) mostrarResultado();
+  });
+
+  $("btn-comecar").addEventListener("click", function(){
+    telaInicio.hidden = true;
+    telaQuestao.hidden = false;
+    renderQuestao();
+  });
+
+  function blocoDimensao(indiceDim, media){
+    var faixa = faixaDe(media);
+    var div = document.createElement("div");
+    div.className = "dim";
+    div.innerHTML =
+      '<div class="dim-topo">' +
+        '<div><div class="dim-nome">' + DIMENSOES[indiceDim] + '</div>' +
+        '<div class="faixa">' + faixa.nome + '</div></div>' +
+        '<div class="dim-nota">' + media.toFixed(1).replace(".", ",") + '</div>' +
+      '</div>' +
+      '<div class="trilho"><div class="barra ' + faixa.classe + '"></div></div>' +
+      '<div class="trilho-legenda"><span>0</span><span>5</span><span>10</span></div>';
+    div.querySelector(".barra").dataset.largura = (media * 10) + "%";
+    return div;
+  }
+
+  function mostrarResultado(){
+    var somas = [0,0,0,0,0], contagens = [0,0,0,0,0];
+    PERGUNTAS.forEach(function(p, i){ somas[p.d] += respostas[i]; contagens[p.d]++; });
+
+    var intra = $("grupo-intra"), inter = $("grupo-inter");
+    intra.innerHTML = ""; inter.innerHTML = "";
+    somas.forEach(function(soma, d){
+      var media = soma / contagens[d];
+      (d <= 2 ? intra : inter).appendChild(blocoDimensao(d, media));
+    });
+
+    var fortes = $("lista-fortes"), fracos = $("lista-fracos");
+    fortes.innerHTML = ""; fracos.innerHTML = "";
+    PERGUNTAS.forEach(function(p, i){
+      var nota = respostas[i];
+      if (nota >= 8 || nota <= 4){
+        var li = document.createElement("li");
+        li.innerHTML = "<b>" + nota + "</b> &nbsp;" + p.t;
+        (nota >= 8 ? fortes : fracos).appendChild(li);
+      }
+    });
+    if (!fortes.children.length) fortes.innerHTML = '<li class="vazio">Nenhuma afirmação com nota 8 ou mais.</li>';
+    if (!fracos.children.length) fracos.innerHTML = '<li class="vazio">Nenhuma afirmação com nota 4 ou menos.</li>';
+
+    telaQuestao.hidden = true;
+    telaResultado.hidden = false;
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function(){
+      document.querySelectorAll(".barra").forEach(function(barra){ barra.style.width = barra.dataset.largura; });
+    });
+  }
+
+  $("btn-imprimir").addEventListener("click", function(){ window.print(); });
+  $("btn-refazer").addEventListener("click", function(){
+    respostas = new Array(PERGUNTAS.length).fill(null);
+    indice = 0;
+    telaResultado.hidden = true;
+    telaInicio.hidden = false;
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>
