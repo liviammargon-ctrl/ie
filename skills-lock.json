@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "FFmpeg Video Editor": {
+      "source": "aAAaqwq/AGI-Super-Team",
+      "sourceType": "github",
+      "skillPath": "skills/ffmpeg-video-editor/SKILL.md",
+      "computedHash": "fab37e0817f6ba06581b30327b3a20695843c5d9ea19abc45d0c9acf6f29763b"
+    },
+    "video-inpainting": {
+      "source": "aiskillstore/marketplace",
+      "sourceType": "github",
+      "skillPath": "skills/agentspace-so/video-inpainting/SKILL.md",
+      "computedHash": "0b96736368f2399f86ea36c5ae8f6cb7ae3a6da0bcf64c486ce616436941e922"
+    },
+    "video-processing-editing": {
+      "source": "erichowens/some_claude_skills",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/video-processing-editing/SKILL.md",
+      "computedHash": "01706a193e89982cd9f1d2fbae982ba7bec51f3e5b6d93e2318e7b32ce414491"
+    }
+  }
+}
