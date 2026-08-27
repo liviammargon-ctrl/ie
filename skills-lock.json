@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "video-inpainting": {
+      "source": "aiskillstore/marketplace",
+      "sourceType": "github",
+      "skillPath": "skills/agentspace-so/video-inpainting/SKILL.md",
+      "computedHash": "0b96736368f2399f86ea36c5ae8f6cb7ae3a6da0bcf64c486ce616436941e922"
+    }
+  }
+}
